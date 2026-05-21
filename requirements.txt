@@ -14,3 +14,9 @@ ipykernel
 langchain_google_genai
 langchain-openai
 nltk
+pyyami
+langchain_google_genai
+langchain-openai
+langchain-groq
+langchain-openrouter
+langchain-huggingface
