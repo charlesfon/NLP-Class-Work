@@ -38,5 +38,5 @@ tiktoken>=0.7
 pandas>=2.0
 pillow>=10.0
 nltk>=3.8
-ipython>=8.0
+ipython>=9.19.1
 jupyter>=1.0
