@@ -9,16 +9,17 @@ chunking, retrievers, and prompting.
 
 ## Repository structure
 
-- `CLASS-04-04-APRIL/` - Classical word embeddings
-- `Class-06-07-11-12 -Apr- word2vec-with-Practical/` - Word2Vec and transformer embeddings
-- `Class-16-05-May/` - LLM and multimodal examples
-- `Class-30-Parsing-for-RAG/` - Document parsing for RAG
-- `Class-31-11-July/` - ChromaDB, FAISS, Pinecone, Qdrant, and RAG pipelines
-- `Class-32-18-July-Data-Parsing-Extended/` - Extended data parsing examples
-- `Class-33-19-July-FAISS/` - FAISS exercises
-- `Class-34-25-July-2026-Chromadb-Pinecone-Qdrant/` - Vector database comparisons
-- `Class-35-26-July-2026-Chuking-Retriever/` - Chunking and retriever examples
-- `Class-37-08-Aug-2026-prompting/` - Prompting and advanced retrieval
+- `01-classical-word-embeddings/` - Classical embedding examples
+- `02-word2vec-and-transformers/` - Word2Vec and transformer embeddings
+- `03-multimodal-and-llm-access/` - LLM and multimodal examples
+- `04-document-parsing-for-rag/` - Document parsing for RAG
+- `05-vector-databases-and-rag/` - ChromaDB, FAISS, Pinecone, Qdrant, and RAG
+- `09-chunking-and-retrieval/` - Chunking and retriever examples
+- `10-prompting/` - Prompting and advanced retrieval
+- `data/samples/` - Shared sample datasets and documents
+- `data/generated/` - Generated indexes and database output
+- `docs/notes/` - Handwritten and course reference notes
+- `artifacts/pages/` - Parsed pages and generated images
 
 ## Setup
 
