@@ -8,6 +8,10 @@ A practical, notebook-based NLP course covering text representation,
 word embeddings, document parsing, retrieval-augmented generation,
 vector databases, chunking, retrievers, and prompt engineering.
 
+<p align="center">
+  <img src="assets/charles-fon.jpg" alt="Charles Fon" width="220">
+</p>
+
 ## Learning path
 
 | Module | Topics |
