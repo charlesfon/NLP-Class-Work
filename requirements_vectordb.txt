@@ -33,7 +33,7 @@ ipykernel
 # Environment variables
 python-dotenv
 
-langchain-text-splitters>=1.1.2,<2.0
+langchain-text-splitters>=1.2.0,<2.0
 tiktoken>=0.7
 pandas>=2.0
 pillow>=10.0
