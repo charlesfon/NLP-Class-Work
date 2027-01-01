@@ -1,0 +1,60 @@
+name: Repository checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate public repository files
+        run: |
+          python - <<'PY'
+          import json
+          import pathlib
+          import re
+
+          root = pathlib.Path(".")
+          required = ["README.md", "LICENSE", "SECURITY.md", ".env.example"]
+          missing = [path for path in required if not (root / path).is_file()]
+          if missing:
+              raise SystemExit(f"Missing required files: {', '.join(missing)}")
+
+          secret_pattern = re.compile(
+              r"(sk-[A-Za-z0-9_-]{20,}|gsk_[A-Za-z0-9_-]{20,}|"
+              r"hf_[A-Za-z0-9_-]{20,}|tvly-[A-Za-z0-9_-]{20,}|"
+              r"pcsk_[A-Za-z0-9_-]{20,}|AQ\\.[A-Za-z0-9_-]{20,}|"
+              r"-----BEGIN [A-Z ]*PRIVATE KEY-----)",
+              re.IGNORECASE,
+          )
+
+          for path in root.rglob("*"):
+              if not path.is_file() or ".git" in path.parts:
+                  continue
+              if path.name in {".env", ".env.local"}:
+                  raise SystemExit(f"Environment file found: {path}")
+              try:
+                  text = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              if secret_pattern.search(text):
+                  raise SystemExit(f"Credential-like value found: {path}")
+
+          for path in root.rglob("*.ipynb"):
+              json.loads(path.read_text(encoding="utf-8"))
+
+          print("Repository checks passed")
+          PY

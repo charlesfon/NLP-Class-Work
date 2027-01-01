@@ -4,6 +4,9 @@ A collection of notebooks and practical exercises covering NLP fundamentals,
 word embeddings, retrieval-augmented generation (RAG), vector databases,
 chunking, retrievers, and prompting.
 
+[![GitHub](https://img.shields.io/github/v/release/charlesfon/NLP-Class-Work)](https://github.com/charlesfon/NLP-Class-Work)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ## Repository structure
 
 - `CLASS-04-04-APRIL/` - Classical word embeddings
